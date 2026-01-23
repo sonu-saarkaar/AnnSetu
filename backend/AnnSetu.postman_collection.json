@@ -1,0 +1,103 @@
+{
+  "info": {
+    "_postman_id": "b4f3df5c-38d6-4e2b-a3e2-07a09a9f2c10",
+    "name": "AnnSetu API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["health"]
+        }
+      }
+    },
+    {
+      "name": "Auth - Send OTP",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\n  \"phone\": \"9999999991\"\n}"},
+        "url": {"raw": "{{baseUrl}}/auth/send-otp", "host": ["{{baseUrl}}"], "path": ["auth", "send-otp"]}
+      }
+    },
+    {
+      "name": "Auth - Verify OTP",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\n  \"phone\": \"9999999991\",\n  \"otp\": \"1234\"\n}"},
+        "url": {"raw": "{{baseUrl}}/auth/verify-otp", "host": ["{{baseUrl}}"], "path": ["auth", "verify-otp"]}
+      }
+    },
+    {
+      "name": "Donations - Create",
+      "request": {
+        "method": "POST",
+        "header": [
+          {"key": "Content-Type", "value": "application/json"},
+          {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+        ],
+        "body": {"mode": "raw", "raw": "{\n  \"foodType\": \"Cooked Meals\",\n  \"quantity\": \"20 packs\",\n  \"expiryTime\": \"6 hours\",\n  \"pickupLocation\": \"123 Main St\"\n}"},
+        "url": {"raw": "{{baseUrl}}/donations", "host": ["{{baseUrl}}"], "path": ["donations"]}
+      }
+    },
+    {
+      "name": "Donations - Available",
+      "request": {
+        "method": "GET",
+        "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}],
+        "url": {"raw": "{{baseUrl}}/donations/available", "host": ["{{baseUrl}}"], "path": ["donations", "available"]}
+      }
+    },
+    {
+      "name": "Assignments - Verify Pickup",
+      "request": {
+        "method": "POST",
+        "header": [
+          {"key": "Content-Type", "value": "application/json"},
+          {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+        ],
+        "body": {"mode": "raw", "raw": "{\n  \"assignmentId\": \"<assignmentId>\",\n  \"otp\": \"1234\"\n}"},
+        "url": {"raw": "{{baseUrl}}/assignments/verify-pickup", "host": ["{{baseUrl}}"], "path": ["assignments", "verify-pickup"]}
+      }
+    },
+    {
+      "name": "Inventory - List",
+      "request": {
+        "method": "GET",
+        "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}],
+        "url": {"raw": "{{baseUrl}}/inventory", "host": ["{{baseUrl}}"], "path": ["inventory"]}
+      }
+    },
+    {
+      "name": "Issues - Create",
+      "request": {
+        "method": "POST",
+        "header": [
+          {"key": "Content-Type", "value": "application/json"},
+          {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+        ],
+        "body": {"mode": "raw", "raw": "{\n  \"category\": \"Delivery Delay\",\n  \"description\": \"Package arrived late\"\n}"},
+        "url": {"raw": "{{baseUrl}}/issues", "host": ["{{baseUrl}}"], "path": ["issues"]}
+      }
+    },
+    {
+      "name": "Admin - Stats",
+      "request": {
+        "method": "GET",
+        "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}],
+        "url": {"raw": "{{baseUrl}}/admin/stats", "host": ["{{baseUrl}}"], "path": ["admin", "stats"]}
+      }
+    }
+  ],
+  "variable": [
+    {"key": "baseUrl", "value": "http://localhost:5000/api"},
+    {"key": "accessToken", "value": ""}
+  ]
+}

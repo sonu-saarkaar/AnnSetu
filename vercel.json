@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "builds": [
+    { "src": "vite.config.ts", "use": "@vercel/static-build", "config": { "distDir": "dist" } }
+  ],
+  "env": {
+    "VITE_API_URL": "https://your-backend-domain/api",
+    "VITE_API_SOCKET_URL": "https://your-backend-domain"
+  },
+  "framework": "vite"
+}

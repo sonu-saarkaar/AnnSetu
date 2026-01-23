@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: annsetu-backend
+    env: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm run start
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PORT
+        value: 5000
+      - key: NODE_ENV
+        value: production
+      - key: LOG_LEVEL
+        value: info
+      - key: CLIENT_ORIGIN
+        value: https://annsetu.vercel.app
+      # Set in Render dashboard (sensitive):
+      # - MONGODB_URI: mongodb+srv://...
+      # - JWT_ACCESS_SECRET: <32+ char secret>
+      # - JWT_REFRESH_SECRET: <32+ char secret>
+      # - ADMIN_EMAIL: admin@annsetu.com
+      # - ADMIN_PASSWORD: <strong password>

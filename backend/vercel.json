@@ -1,0 +1,18 @@
+runtime: node
+env: standard
+
+env_variables:
+  NODE_ENV: "production"
+  LOG_LEVEL: "info"
+
+handlers:
+  - url: "/.*"
+    secure: always
+    http_methods:
+      - GET
+      - POST
+      - PUT
+      - DELETE
+      - OPTIONS
+      - PATCH
+
